@@ -1,0 +1,1405 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xóm Nhà Lá | Hệ thống tích điểm thành tích</title>
+<link rel="garage" href="garage.css">
+<style>
+:root {
+    --bg: #050914;
+    --panel: #111a2b;
+    --panel2: #1c293c;
+    --border: #293b53;
+    --blue: #08bde9;
+    --blue2: #087ef0;
+    --text: #f2f6ff;
+    --muted: #8297b5;
+    --green: #32d69a;
+    --gold: #ffbd42;
+    --red: #ff5b6e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #101827;
+    padding: 25px 15px;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    color: var(--blue);
+    margin: 0;
+    font-size: 23px;
+}
+
+.logo small {
+    color: var(--muted);
+    letter-spacing: 3px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 12px;
+    text-align: left;
+    color: #9aacc5;
+    background: transparent;
+    font-weight: bold;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: linear-gradient(100deg, #08bde9, #087ef0);
+    color: white;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.header {
+    height: 85px;
+    background: #080f1d;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.header h2 {
+    font-size: 19px;
+}
+
+.user {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.content {
+    padding: 30px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.heading p {
+    color: var(--muted);
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--blue);
+    margin: 10px 0;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    background: #0b1423;
+    color: white;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--blue);
+}
+
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(100deg, #08bde9, #087ef0);
+    margin-top: 15px;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn-gold {
+    background: linear-gradient(100deg, #f4a929, #d88a14);
+}
+
+.btn-red {
+    background: #a93449;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    background: #0b1423;
+    color: var(--muted);
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #26354a;
+}
+
+.rank {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.score {
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* RECORDS */
+
+.record-item {
+    padding: 15px;
+    background: #0b1423;
+    border-radius: 10px;
+    margin: 10px 0;
+    border-left: 3px solid var(--gold);
+}
+
+/* GARAGE */
+
+.garage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.image-box {
+    min-height: 160px;
+    border: 1px dashed #42617e;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--muted);
+    background: #0b1423;
+    margin-bottom: 12px;
+}
+
+.image-box img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+/* BRACKET */
+
+.bracket {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.match {
+    background: #0b1423;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.badge {
+    color: var(--green);
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        padding: 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    .form-grid,
+    .garage-grid,
+    .bracket {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px;">
+        <img src="logo.jpg" alt="Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 10px;">
+        <div class="logo-text">
+            <h2 style="margin: 0; font-size: 20px; line-height: 1.2; white-space: nowrap;">XÓM NHÀ LÁ</h2>
+            <small style="letter-spacing: 3px; color: #8b9bb4;">MOBILE CUP</small>
+        </div>
+    </div>
+    <button class="nav-btn active" data-page="dashboard">
+        🏠 Tổng quan
+    </button>
+
+    <button class="nav-btn" data-page="scores">
+        🏆 Quản lý điểm
+    </button>
+
+    <button class="nav-btn" data-page="ranking">
+        🥇 Bảng xếp hạng
+    </button>
+
+    <button class="nav-btn" data-page="race">
+        ⚙️ Thiết lập lượt đua
+    </button>
+
+    <button class="nav-btn" data-page="bracket">
+        ⚔️ Bảng đấu
+    </button>
+
+    <button class="nav-btn" data-page="records">
+        📊 Kỷ lục
+    </button>
+
+    <button class="nav-btn" data-page="garage">
+        🚗 Kho xe & Pet
+    </button>
+
+    <button class="nav-btn" data-page="wiki">
+        📚 Xóm Nhà Lá Wiki
+    </button>
+     <!-- NÚT ĐĂNG XUẤT -->
+    <button onclick="logout()"
+        style="margin-top: auto; margin-left: 16px; margin-right: 16px; margin-bottom: 20px;
+               background: #c0392b; color: #fff; border: none; border-radius: 10px;
+               padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer;">
+        <button onclick="logoutGoogle()" style="">🚪 Đăng xuất</button>
+    </button>
+</aside>
+<script>
+    function logout() {
+        if (confirm("Bạn có chắc muốn đăng xuất?")) {
+            localStorage.removeItem("currentUser");
+            sessionStorage.clear();
+            window.location.href = "login.html"; // đổi thành trang đăng nhập của bạn
+        }
+    }
+</script>
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="header">
+    <h2 id="pageTitle">Tổng quan hệ thống</h2>
+    <!-- Góc phải header: thay chỗ "HỆ THỐNG HOẠT ĐỘNG" bằng đoạn này -->
+<div id="authArea" style="display: flex; align-items: center; gap: 10px;">
+    <!-- Khi CHƯA đăng nhập -->
+    <button onclick="loginWithGoogle()"
+        style="background: #1e90ff; color: #fff; border: none; border-radius: 8px;
+               padding: 8px 16px; font-weight: bold; cursor: pointer;">
+        🔐 Đăng nhập / Đăng ký
+    </button>
+</div>
+
+<!-- Khi ĐÃ đăng nhập sẽ hiện (code JS tự đổi) -->
+<!-- <img src="avatar" style="width:32px;height:32px;border-radius:50%;">
+     <span>Tên người dùng</span>
+     <button onclick="logoutGoogle()">🚪</button> -->
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="heading">
+        <h1>XÓM NHÀ LÁ</h1>
+        <p>Hệ thống quản lý thi đấu và tích lũy thành tích ZingSpeed Mobile.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <div>👥 Thành viên</div>
+            <div class="stat-number" id="totalPlayers">4</div>
+            <div class="stat-label">Tay đua trong hệ thống</div>
+        </div>
+
+        <div class="card">
+            <div>🏆 Tổng điểm</div>
+            <div class="stat-number" id="totalPoints">0</div>
+            <div class="stat-label">Điểm tích lũy</div>
+        </div>
+
+        <div class="card">
+            <div>🗺️ Bản đồ</div>
+            <div class="stat-number" id="totalMaps">0</div>
+            <div class="stat-label">Bản đồ đã thi đấu</div>
+        </div>
+
+        <div class="card">
+            <div>📊 Kỷ lục</div>
+            <div class="stat-number" id="totalRecords">0</div>
+            <div class="stat-label">Lượt ghi nhận</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>🏁 Bảng xếp hạng chung cuộc</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Tay đua</th>
+                        <th>Tổng điểm</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboardRanking"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>⚡ Hoạt động gần đây</h2>
+        <div id="activities">Chưa có hoạt động.</div>
+    </div>
+
+</section>
+
+<!-- SCORE MANAGEMENT -->
+
+<section class="page" id="scores">
+
+    <div class="heading">
+        <h1>QUẢN LÝ ĐIỂM</h1>
+        <p>Quản lý điểm số và tích lũy thành tích của từng thành viên.</p>
+    </div>
+
+    <div class="section">
+        <h2>➕ Cập nhật điểm</h2>,
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Chọn tay đua</label>
+                <select id="scorePlayer"></select>
+            </div>
+
+            <div class="field">
+                <label>Số điểm cộng thêm</label>
+                <input type="number" id="scoreValue" placeholder="Nhập số điểm">
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="addPoints()">
+            CỘNG ĐIỂM
+        </button>
+    </div>
+
+    <div class="section">
+        <h2>📋 Bảng điểm chi tiết</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tay đua</th>
+                        <th>Tổng điểm</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- RANKING -->
+
+<section class="page" id="ranking">
+
+    <div class="heading">
+        <h1>BẢNG XẾP HẠNG</h1>
+        <p>Thứ hạng được tự động cập nhật theo tổng điểm.</p>
+    </div>
+
+    <div class="section">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Tay đua</th>
+                        <th>Điểm</th>
+                        <th>Xu hướng</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- RACE SETUP -->
+
+<section class="page" id="race">
+
+    <div class="heading">
+        <h1>THIẾT LẬP LƯỢT ĐUA</h1>
+        <p>Cấu hình trận đấu trước khi bắt đầu.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>⚙️ Cấu hình cuộc đua</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Hình thức</label>
+                <select id="raceMode">
+                    <option>Solo cá nhân</option>
+                    <option>Đấu đối kháng</option>
+                    <option>Đua tính điểm</option>
+                    <option>Thi đấu vòng bảng</option>
+                    <option>Chung kết</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Số người chơi</label>
+                <select id="playerCount">
+                    <option value="1">1 người</option>
+                    <option value="2">2 người</option>
+                    <option value="3">3 người</option>
+                    <option value="4" selected>4 người</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Chọn bản đồ</label>
+                <select id="raceMap">
+                    <option>Monza</option>
+                    <option>Sân vận động</option>
+                    <option>Đường đua sa mạc</option>
+                    <option>Đường đua thành phố</option>
+                    <option>Đường đua tuyết</option>
+                    <option>Khác</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Điểm thưởng</label>
+                <input type="number" id="raceBonus" value="10">
+            </div>
+
+        </div>
+
+        <h3>Danh sách tay đua</h3>
+
+        <div id="racePlayers"></div>
+
+        <button class="btn" onclick="createRace()">
+            🏁 TẠO LƯỢT ĐUA
+        </button>
+
+    </div>
+
+    <div class="section">
+        <h2>📝 Nhập kết quả cuộc đua</h2>
+
+        <div class="field">
+            <label>Chọn lượt đua</label>
+            <select id="resultRace"></select>
+        </div>
+
+        <div id="resultInputs"></div>
+
+        <button class="btn" onclick="submitRace()">
+            XÁC NHẬN KẾT QUẢ
+        </button>
+
+    </div>
+
+</section>
+
+<!-- BRACKET -->
+
+<section class="page" id="bracket">
+
+    <div class="heading">
+        <h1>BẢNG ĐẤU</h1>
+        <p>Quản lý các lượt đấu và kết quả thi đấu.</p>
+    </div>
+
+    <div class="section">
+        <h2>⚔️ Danh sách lượt đấu</h2>
+        <div class="bracket" id="bracketList"></div>
+    </div>
+
+</section>
+
+<!-- RECORDS -->
+
+<section class="page" id="records">
+
+    <div class="heading">
+        <h1>KHO KỶ LỤC</h1>
+        <p>Tích lũy thành tích cao nhất và thấp nhất qua các lần thi đấu.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>➕ Ghi nhận kỷ lục</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Tay đua</label>
+                <select id="recordPlayer"></select>
+            </div>
+
+            <div class="field">
+                <label>Bản đồ</label>
+                <input id="recordMap" placeholder="Tên bản đồ">
+            </div>
+
+            <div class="field">
+                <label>Thời gian (giây)</label>
+                <input type="number" step="0.001" id="recordTime" placeholder="Ví dụ: 88.760">
+            </div>
+
+            <div class="field">
+                <label>Loại kỷ lục</label>
+                <select id="recordType">
+                    <option value="normal">Thành tích thông thường</option>
+                    <option value="high">Kỷ lục cao</option>
+                    <option value="low">Kỷ lục thấp</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-gold" onclick="addRecord()">
+            🏆 LƯU KỶ LỤC
+        </button>
+
+    </div>
+
+    <div class="section">
+        <h2>📊 Thành tích tích lũy</h2>
+
+        <div class="stats">
+            <div class="card">
+                <div class="stat-number" id="recordCount">0</div>
+                <div class="stat-label">Tổng kỷ lục</div>
+            </div>
+
+            <div class="card">
+                <div class="stat-number" id="bestTime">--</div>
+                <div class="stat-label">Thời gian tốt nhất</div>
+            </div>
+        </div>
+
+        <div id="recordList"></div>
+    </div>
+
+</section>
+
+<!-- GARAGE -->
+
+<section class="page" id="garage">
+
+    <div class="heading">
+        <h1>KHO XE & PET</h1>
+        <p>Khu vực lưu trữ hình ảnh xe đua và pet.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>🚗 Thêm xe & Pet</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Tên xe</label>
+                <input id="carName" placeholder="Tên xe">
+            </div>
+        <input type="text" id="xnlSearch" placeholder="🔍 Tìm xe...">
+    </div>
+
+    <div class="xnl-car-grid" id="xnlCarGrid"></div>
+</section>
+
+            <div class="field">
+                <label>Tên Pet</label>
+                <input id="petName" placeholder="Tên pet">
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="addGarage()">
+            THÊM VÀO KHO
+        </button>
+
+    </div>
+
+    <div class="section">
+        <h2>📦 Danh sách xe</h2>
+        <div class="garage-grid" id="garageList"></div>
+    </div>
+    <div class="section">
+        <h2>📦 Danh sách pet</h2>
+        <div class="garage-grid" id="garageList"></div>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<!-- WIKI -->
+
+<section class="page" id="wiki">
+
+    <div class="heading">
+        <h1>XÓM NHÀ LÁ WIKI</h1>
+        <p>Bách khoa toàn thư nội bộ về ZingSpeed Mobile.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>📚 Thêm thông tin Wiki</h2>
+        <section class="xnl-garage">
+    <div class="xnl-toolbar">
+        <div class="xnl-filters">
+            <button class="active" data-rarity="all">Tất cả</button>
+            <button data-rarity="Thần Thoại">✨ Thần Thoại</button>
+            <button data-rarity="Huyền Thoại">⭐ Huyền Thoại</button>
+            <button data-rarity="Hiếm">💎 Hiếm</button>
+            <button data-rarity="Thường">⚪ Thường</button>
+        </div>
+
+
+        <div class="field">
+            <label>Tiêu đề</label>
+            <input id="wikiTitle" placeholder="Tên bản đồ, xe, pet...">
+        </div>
+
+        <div class="field" style="margin-top:15px">
+            <label>Nội dung</label>
+            <input id="wikiContent" placeholder="Nhập thông tin...">
+        </div>
+
+        <button class="btn" onclick="addWiki()">
+            LƯU THÔNG TIN
+        </button>
+
+    </div>
+
+    <div class="section">
+        <h2>📖 Thư viện thông tin</h2>
+        <div id="wikiList"></div>
+    </div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+
+// ============================
+// DATA & LOCAL STORAGE
+// ============================
+
+const defaultPlayers = [
+    {id:1, name:"TAY ĐUA 1", points:0},
+    {id:2, name:"TAY ĐUA 2", points:0},
+    {id:3, name:"TAY ĐUA 3", points:0},
+    {id:4, name:"TAY ĐUA 4", points:0}
+];
+
+function loadData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let players = loadData("xnl_players", defaultPlayers);
+let races = loadData("xnl_races", []);
+let records = loadData("xnl_records", []);
+let garage = loadData("xnl_garage", []);
+let wiki = loadData("xnl_wiki", []);
+let activities = loadData("xnl_activities", []);
+
+function save() {
+    localStorage.setItem("xnl_players", JSON.stringify(players));
+    localStorage.setItem("xnl_races", JSON.stringify(races));
+    localStorage.setItem("xnl_records", JSON.stringify(records));
+    localStorage.setItem("xnl_garage", JSON.stringify(garage));
+    localStorage.setItem("xnl_wiki", JSON.stringify(wiki));
+    localStorage.setItem("xnl_activities", JSON.stringify(activities));
+}
+
+function logActivity(message) {
+    activities.unshift(message);
+    activities = activities.slice(0, 10);
+    save();
+    render();
+}
+
+// ============================
+// NAVIGATION
+// ============================
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.page).classList.add("active");
+
+        document.getElementById("pageTitle").textContent = btn.textContent.trim();
+    });
+});
+
+// ============================
+// PLAYER SELECTS
+// ============================
+
+function updateSelects() {
+    const selects = ["scorePlayer", "recordPlayer"];
+
+    selects.forEach(id => {
+        const select = document.getElementById(id);
+        const previous = select.value;
+
+        select.innerHTML = players.map(p =>
+            `<option value="${p.id}">${escapeHTML(p.name)}</option>`
+        ).join("");
+
+        if (players.some(p => String(p.id) === previous)) {
+            select.value = previous;
+        }
+    });
+
+    document.getElementById("racePlayers").innerHTML =
+        players.map(p => `
+            <label style="display:block;margin:12px 0">
+                <input type="checkbox" class="race-check"
+                value="${p.id}" checked style="width:auto">
+                ${escapeHTML(p.name)}
+            </label>
+        `).join("");
+}
+
+// ============================
+// SCORE MANAGEMENT
+// ============================
+
+function addPoints() {
+    const id = Number(document.getElementById("scorePlayer").value);
+    const value = Number(document.getElementById("scoreValue").value);
+
+    if (!value || value < 0) {
+        alert("Vui lòng nhập số điểm hợp lệ!");
+        return;
+    }
+
+    const player = players.find(p => p.id === id);
+    if (!player) return;
+
+    player.points += value;
+
+    document.getElementById("scoreValue").value = "";
+
+    logActivity(`${player.name} được cộng ${value} điểm.`);
+}
+
+function renderScores() {
+    document.getElementById("scoreTable").innerHTML =
+        players.map(p => `
+            <tr>
+                <td>${escapeHTML(p.name)}</td>
+                <td class="score">${p.points}</td>
+                <td>
+                    <button class="btn btn-red" onclick="removePoints(${p.id})">
+                        -10 điểm
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+}
+
+function removePoints(id) {
+    const player = players.find(p => p.id === id);
+    if (!player) return;
+
+    player.points = Math.max(0, player.points - 10);
+    logActivity(`${player.name} bị trừ 10 điểm.`);
+}
+
+// ============================
+// RANKING
+// ============================
+
+function sortedPlayers() {
+    return [...players].sort((a,b) => b.points - a.points);
+}
+
+function renderRanking() {
+    const html = sortedPlayers().map((p,i) => `
+        <tr>
+            <td class="rank">#${i+1}</td>
+            <td>${escapeHTML(p.name)}</td>
+            <td class="score">${p.points}</td>
+            <td>${i === 0 ? "▲ Hạng 1" : "—"}</td>
+        </tr>
+    `).join("");
+
+    document.getElementById("rankingTable").innerHTML = html;
+    document.getElementById("dashboardRanking").innerHTML = html;
+}
+
+// ============================
+// RACE SETUP
+// ============================
+
+function createRace() {
+    const selected = [...document.querySelectorAll(".race-check:checked")]
+        .map(input => Number(input.value));
+
+    const count = Number(document.getElementById("playerCount").value);
+
+    if (selected.length !== count) {
+        alert("Số tay đua được chọn phải đúng với số người chơi!");
+        return;
+    }
+
+    const race = {
+        id: Date.now(),
+        mode: document.getElementById("raceMode").value,
+        map: document.getElementById("raceMap").value,
+        bonus: Number(document.getElementById("raceBonus").value) || 0,
+        players: selected,
+        completed: false
+    };
+
+    races.push(race);
+
+    logActivity(`Đã tạo lượt đua ${race.map}.`);
+}
+
+function renderRaceSelect() {
+    const select = document.getElementById("resultRace");
+
+    select.innerHTML = races
+        .filter(r => !r.completed)
+        .map(r => `
+            <option value="${r.id}">
+                ${escapeHTML(r.map)} - ${escapeHTML(r.mode)}
+            </option>
+        `).join("");
+
+    renderResultInputs();
+}
+
+document.getElementById("resultRace").addEventListener("change", renderResultInputs);
+
+function renderResultInputs() {
+    const id = Number(document.getElementById("resultRace").value);
+    const race = races.find(r => r.id === id && !r.completed);
+    const box = document.getElementById("resultInputs");
+
+    if (!race) {
+        box.innerHTML = "Chưa có lượt đua chờ nhập kết quả.";
+        return;
+    }
+
+    box.innerHTML = race.players.map((pid,i) => {
+        const p = players.find(x => x.id === pid);
+
+        return `
+            <div class="form-grid" style="margin-top:12px">
+                <div>${escapeHTML(p?.name || "Tay đua")}</div>
+                <div class="field">
+                    <input type="number" min="1" max="${race.players.length}"
+                    class="position-input" data-player="${pid}"
+                    placeholder="Nhập thứ hạng (1-${race.players.length})">
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function submitRace() {
+    const id = Number(document.getElementById("resultRace").value);
+    const race = races.find(r => r.id === id && !r.completed);
+
+    if (!race) {
+        alert("Không tìm thấy lượt đua!");
+        return;
+    }
+
+    const inputs = [...document.querySelectorAll(".position-input")];
+    const positions = inputs.map(input => ({
+        id: Number(input.dataset.player),
+        position: Number(input.value)
+    }));
+
+    if (positions.some(x => !x.position ||
+        x.position < 1 || x.position > race.players.length)) {
+        alert("Vui lòng nhập đầy đủ thứ hạng hợp lệ!");
+        return;
+    }
+
+    const values = positions.map(x => x.position);
+    if (new Set(values).size !== values.length) {
+        alert("Mỗi tay đua phải có một thứ hạng khác nhau!");
+        return;
+    }
+
+    // Điểm mặc định: hạng 1 được nhiều điểm nhất
+    positions.forEach(x => {
+        const player = players.find(p => p.id === x.id);
+        if (player) {
+            const earned = Math.max(
+                0,
+                (race.players.length - x.position + 1) * 10 + race.bonus
+            );
+            player.points += earned;
+        }
+    });
+
+    race.completed = true;
+    race.results = positions;
+
+    logActivity(`Đã hoàn thành cuộc đua ${race.map}.`);
+}
+
+// ============================
+// BRACKET
+// ============================
+
+function renderBracket() {
+    document.getElementById("bracketList").innerHTML =
+        races.map(r => `
+            <div class="match">
+                <h3>🏁 ${escapeHTML(r.map)}</h3>
+                <p>${escapeHTML(r.mode)}</p>
+                <p>👥 ${r.players.length} tay đua</p>
+                <p class="badge">
+                    ${r.completed ? "● Đã hoàn thành" : "● Đang chờ kết quả"}
+                </p>
+            </div>
+        `).join("") || "Chưa có lượt đấu nào.";
+}
+
+// ============================
+// RECORDS
+// ============================
+
+function addRecord() {
+    const playerId = Number(document.getElementById("recordPlayer").value);
+    const map = document.getElementById("recordMap").value.trim();
+    const time = Number(document.getElementById("recordTime").value);
+    const type = document.getElementById("recordType").value;
+
+    if (!map || !time || time <= 0) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    const player = players.find(p => p.id === playerId);
+
+    records.push({
+        id: Date.now(),
+        playerId,
+        player: player?.name || "Không xác định",
+        map,
+        time,
+        type,
+        date: new Date().toLocaleDateString("vi-VN")
+    });
+
+    document.getElementById("recordMap").value = "";
+    document.getElementById("recordTime").value = "";
+
+    logActivity(`${player?.name} ghi nhận kỷ lục ${time}s tại ${map}.`);
+}
+
+function renderRecords() {
+    const sorted = [...records].sort((a,b) => a.time - b.time);
+
+    document.getElementById("recordCount").textContent = records.length;
+
+    document.getElementById("bestTime").textContent =
+        sorted.length ? sorted[0].time + "s" : "--";
+
+    document.getElementById("recordList").innerHTML =
+        [...records].reverse().map(r => `
+            <div class="record-item">
+                <strong>${escapeHTML(r.player)}</strong>
+                <p>🗺️ ${escapeHTML(r.map)}</p>
+                <h3 style="color:var(--gold)">${r.time}s</h3>
+                <small>${escapeHTML(r.type)} | ${escapeHTML(r.date)}</small>
+            </div>
+        `).join("") || "Chưa có kỷ lục nào.";
+}
+
+// ============================
+// GARAGE
+// ============================
+
+function addGarage() {
+    const car = document.getElementById("carName").value.trim();
+    const carImage = document.getElementById("carImage").value.trim();
+    const pet = document.getElementById("petName").value.trim();
+    const petImage = document.getElementById("petImage").value.trim();
+
+    if (!car && !pet) {
+        alert("Vui lòng nhập tên xe hoặc tên Pet!");
+        return;
+    }
+
+    garage.push({id:Date.now(), car, carImage, pet, petImage});
+
+    document.getElementById("carName").value = "";
+    document.getElementById("carImage").value = "";
+    document.getElementById("petName").value = "";
+    document.getElementById("petImage").value = "";
+
+    logActivity("Đã cập nhật kho xe và Pet.");
+}
+
+function safeImage(url) {
+    if (!url) return "";
+    try {
+        const parsed = new URL(url);
+        return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function renderGarage() {
+    document.getElementById("garageList").innerHTML =
+        garage.map(g => `
+            <div class="card">
+                <h3>🚗 ${escapeHTML(g.car || "Chưa có tên xe")}</h3>
+                <div class="image-box">
+                    ${safeImage(g.carImage)
+                        ? `<img src="${safeImage(g.carImage)}" alt="Hình xe">`
+                        : "Ô trống hình ảnh xe"}
+                </div>
+
+                <h3>🐾 ${escapeHTML(g.pet || "Chưa có tên Pet")}</h3>
+                <div class="image-box">
+                    ${safeImage(g.petImage)
+                        ? `<img src="${safeImage(g.petImage)}" alt="Hình pet">`
+                        : "Ô trống hình ảnh Pet"}
+                </div>
+            </div>
+        `).join("") || "Kho xe và Pet đang trống.";
+}
+
+// ============================
+// WIKI
+// ============================
+
+function addWiki() {
+    const title = document.getElementById("wikiTitle").value.trim();
+    const content = document.getElementById("wikiContent").value.trim();
+
+    if (!title || !content) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    wiki.push({id:Date.now(), title, content});
+
+    document.getElementById("wikiTitle").value = "";
+    document.getElementById("wikiContent").value = "";
+
+    logActivity("Đã thêm thông tin vào Xóm Nhà Lá Wiki.");
+}
+
+function renderWiki() {
+    document.getElementById("wikiList").innerHTML =
+        wiki.map(w => `
+            <div class="record-item">
+                <h3>${escapeHTML(w.title)}</h3>
+                <p>${escapeHTML(w.content)}</p>
+            </div>
+        `).join("") || "Wiki chưa có dữ liệu.";
+}
+
+// ============================
+// DASHBOARD & RENDER
+// ============================
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function render() {
+    updateSelects();
+
+    const total = players.reduce((sum,p) => sum + p.points, 0);
+
+    document.getElementById("totalPlayers").textContent = players.length;
+    document.getElementById("totalPoints").textContent = total;
+    document.getElementById("totalMaps").textContent =
+        new Set(races.map(r => r.map)).size;
+    document.getElementById("totalRecords").textContent = records.length;
+
+    renderScores();
+    renderRanking();
+    renderRaceSelect();
+    renderBracket();
+    renderRecords();
+    renderGarage();
+    renderWiki();
+
+    document.getElementById("activities").innerHTML =
+        activities.map(a => `<div class="record-item">${escapeHTML(a)}</div>`).join("")
+        || "Chưa có hoạt động.";
+}
+
+// START
+
+render();
+
+</script>
+<script type="module">
+    // ===== 1. DÁN CONFIG CỦA BẠN VÀO ĐÂY =====
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD4_GLf0QrFYHGFAr5qVmbqCLt1FIeqxVE",
+        authDomain: "xom-nha-la-922b6.firebaseapp.com",
+        projectId: "xom-nha-la-922b6",
+        storageBucket: "xom-nha-la-922b6.firebasestorage.app",
+        messagingSenderId: "G-H1018942WG",
+        appId: "1:1083975347436:web:ce36567dfb2b55835309c9"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // ===== 2. ĐĂNG NHẬP GOOGLE =====
+    window.loginWithGoogle = async function () {
+        try {
+            await signInWithPopup(auth, provider);
+        } catch (e) {
+            alert("Đăng nhập thất bại: " + e.message);
+        }
+    };
+
+    // ===== 3. ĐĂNG XUẤT =====
+    window.logoutGoogle = async function () {
+        if (confirm("Đăng xuất?")) {
+            await signOut(auth);
+            window.location.reload();
+        }
+    };
+
+    // ===== 4. TỰ ĐỔI GIAO DIỆN KHI ĐĂNG NHẬP/ĐĂNG XUẤT =====
+    onAuthStateChanged(auth, (user) => {
+        const area = document.getElementById("authArea");
+        if (user) {
+            // ĐÃ đăng nhập → hiện avatar + tên + nút thoát
+            area.innerHTML = `
+                <img src="${user.photoURL}" title="${user.email}"
+                     style="width:34px;height:34px;border-radius:50%;border:2px solid #1e90ff;">
+                <span style="color:#fff;font-weight:600;">${user.displayName}</span>
+                <button onclick="logoutGoogle()"
+                    style="background:#c0392b;color:#fff;border:none;border-radius:8px;
+                           padding:6px 12px;cursor:pointer;">🚪</button>
+            `;
+        } else {
+            // CHƯA đăng nhập → hiện nút đăng nhập
+            area.innerHTML = `
+                <button onclick="loginWithGoogle()"
+                    style="background:#1e90ff;color:#fff;border:none;border-radius:8px;
+                           padding:8px 16px;font-weight:bold;cursor:pointer;">
+                    🔐 Đăng nhập / Đăng ký
+                </button>
+            `;
+        }
+    });
+</script>
+</body>
+</html>
